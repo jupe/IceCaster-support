@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IceCaster Privacy Policy</title>
+<style>
+  :root{
+    --bg:#f4f8fa;
+    --surface:#ffffff;
+    --surface-alt:#e9f1f4;
+    --border:#d7e2e7;
+    --text:#16212a;
+    --text-secondary:#4c5f68;
+    --text-tertiary:#7c8e97;
+    --accent:#166e8c;
+    --accent-strong:#0f4f66;
+    --accent-soft:#dbeef3;
+    --font-display:'Newsreader',Georgia,'Times New Roman',serif;
+    --font-body:'Public Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d151c;
+      --surface:#141e27;
+      --surface-alt:#1a2731;
+      --border:#28353f;
+      --text:#e8eff3;
+      --text-secondary:#a7b8c1;
+      --text-tertiary:#7c8d97;
+      --accent:#67bcda;
+      --accent-strong:#8fd0e6;
+      --accent-soft:#1c3540;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0d151c;
+    --surface:#141e27;
+    --surface-alt:#1a2731;
+    --border:#28353f;
+    --text:#e8eff3;
+    --text-secondary:#a7b8c1;
+    --text-tertiary:#7c8d97;
+    --accent:#67bcda;
+    --accent-strong:#8fd0e6;
+    --accent-soft:#1c3540;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%}
+  a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px;}
+  a:hover{color:var(--accent-strong);}
+  a:focus-visible, button:focus-visible, summary:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+    border-radius:2px;
+  }
+
+  .page{
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 24px 96px;
+  }
+
+  /* ── Masthead ─────────────────────────────────────────────── */
+  .masthead{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    padding:40px 0 28px;
+    border-bottom:1px solid var(--border);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand-mark{
+    width:34px;height:34px;
+    border-radius:50%;
+    border:2px solid var(--accent);
+    position:relative;
+    flex-shrink:0;
+  }
+  .brand-mark::after{
+    content:"";
+    position:absolute;
+    inset:8px;
+    border-radius:50%;
+    background:var(--accent);
+    opacity:.35;
+  }
+  .brand-name{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.25rem;
+    letter-spacing:.01em;
+  }
+  .meta-pill{
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--text-tertiary);
+    background:var(--surface-alt);
+    border:1px solid var(--border);
+    border-radius:100px;
+    padding:6px 14px;
+    white-space:nowrap;
+  }
+
+  h1.doc-title{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(2.1rem,4vw,2.9rem);
+    line-height:1.15;
+    margin:28px 0 10px;
+    text-wrap:balance;
+  }
+  .doc-sub{
+    color:var(--text-secondary);
+    font-size:1.05rem;
+    max-width:640px;
+    margin-bottom:36px;
+  }
+
+  /* ── Layout: TOC rail + content ───────────────────────────── */
+  .layout{
+    display:grid;
+    grid-template-columns:220px minmax(0,1fr);
+    gap:56px;
+    align-items:start;
+  }
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;gap:8px;}
+  }
+
+  nav.toc{
+    position:sticky;
+    top:24px;
+  }
+  nav.toc .toc-label{
+    font-family:var(--font-mono);
+    font-size:.7rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-tertiary);
+    margin-bottom:12px;
+    display:block;
+  }
+  nav.toc ol{
+    list-style:none;
+    margin:0;padding:0;
+    display:flex;flex-direction:column;gap:9px;
+  }
+  nav.toc a{
+    color:var(--text-secondary);
+    font-size:.9rem;
+    text-decoration:none;
+    display:flex;
+    gap:8px;
+  }
+  nav.toc a:hover{color:var(--accent);}
+  nav.toc a .n{
+    font-family:var(--font-mono);
+    color:var(--text-tertiary);
+    font-size:.8rem;
+    min-width:1.4em;
+  }
+
+  @media (max-width:860px){
+    nav.toc{position:static;margin-bottom:28px;}
+    nav.toc ol{
+      flex-direction:row;flex-wrap:wrap;
+      gap:8px 14px;
+    }
+    nav.toc[data-collapsible] > ol{display:none;}
+    nav.toc[data-collapsible][open] > ol{
+      display:flex;
+      padding-top:14px;
+    }
+    nav.toc summary{
+      font-family:var(--font-mono);
+      font-size:.75rem;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      color:var(--accent);
+      cursor:pointer;
+      list-style:none;
+    }
+    nav.toc summary::-webkit-details-marker{display:none;}
+  }
+
+  /* ── At-a-glance summary ──────────────────────────────────── */
+  .glance{
+    background:var(--surface-alt);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:22px 24px;
+    margin-bottom:44px;
+  }
+  .glance h2{
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-tertiary);
+    margin:0 0 14px;
+  }
+  .glance ul{
+    list-style:none;margin:0;padding:0;
+    display:flex;flex-direction:column;gap:11px;
+  }
+  .glance li{
+    padding-left:14px;
+    border-left:2px solid var(--accent);
+    font-size:.96rem;
+    color:var(--text);
+  }
+  .glance li b{font-weight:600;}
+
+  /* ── Document body ────────────────────────────────────────── */
+  article section{
+    padding-top:8px;
+    margin-bottom:40px;
+    scroll-margin-top:24px;
+  }
+  article section + section{
+    border-top:1px solid var(--border);
+    padding-top:36px;
+  }
+  h2.sec-title{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.5rem;
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin:0 0 16px;
+    text-wrap:balance;
+  }
+  h2.sec-title .idx{
+    font-family:var(--font-mono);
+    color:var(--accent);
+    font-size:1rem;
+    font-weight:500;
+  }
+  article p{
+    max-width:66ch;
+    margin:0 0 16px;
+    color:var(--text);
+  }
+  article p.tight{margin-bottom:8px;}
+  article ul.plain{
+    max-width:66ch;
+    margin:0 0 16px;
+    padding-left:1.15em;
+  }
+  article ul.plain li{margin-bottom:8px;}
+  strong{font-weight:600;}
+  code{
+    font-family:var(--font-mono);
+    font-size:.86em;
+    background:var(--surface-alt);
+    padding:.1em .4em;
+    border-radius:4px;
+  }
+
+  .data-table{
+    width:100%;
+    max-width:66ch;
+    border-collapse:collapse;
+    margin:4px 0 20px;
+    font-size:.92rem;
+  }
+  .data-table th{
+    text-align:left;
+    font-family:var(--font-mono);
+    font-size:.7rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--text-tertiary);
+    font-weight:500;
+    padding:0 12px 10px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .data-table td{
+    padding:10px 12px 10px 0;
+    border-bottom:1px solid var(--border);
+    vertical-align:top;
+    color:var(--text-secondary);
+  }
+  .data-table td:first-child{color:var(--text);font-weight:500;white-space:nowrap;}
+  .data-table tr:last-child td{border-bottom:none;}
+
+  .callout{
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    border-radius:0 8px 8px 0;
+    background:var(--surface);
+    padding:16px 18px;
+    max-width:66ch;
+    margin:4px 0 20px;
+    font-size:.94rem;
+  }
+  .callout p{margin:0;max-width:none;}
+
+  footer{
+    margin-top:56px;
+    padding-top:24px;
+    border-top:1px solid var(--border);
+    color:var(--text-tertiary);
+    font-size:.85rem;
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  footer .wordmark{
+    font-family:var(--font-display);
+    color:var(--text-secondary);
+  }
+
+  @media (prefers-reduced-motion:no-preference){
+    article section{animation:rise .5s ease both;}
+    article section:nth-of-type(1){animation-delay:.02s}
+    article section:nth-of-type(2){animation-delay:.05s}
+    @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  }
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<div class="page">
+
+  <div class="masthead">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <span class="brand-name">IceCaster</span>
+    </div>
+    <span class="meta-pill">Last updated · September 2026</span>
+  </div>
+
+  <h1 class="doc-title">Privacy Policy</h1>
+  <p class="doc-sub">IceCaster tracks table hockey games with your phone's camera and calls the plays out loud. This page explains, plainly, what that involves for your data.</p>
+
+  <div class="layout">
+    <nav class="toc" data-collapsible>
+      <details open id="toc-details">
+        <summary class="toc-label">On this page</summary>
+        <ol>
+          <li><a href="#not-collected"><span class="n">01</span>What we don't collect</a></li>
+          <li><a href="#on-device"><span class="n">02</span>Stored on your device</a></li>
+          <li><a href="#camera"><span class="n">03</span>Camera &amp; tracking</a></li>
+          <li><a href="#ai-commentary"><span class="n">04</span>AI commentary</a></li>
+          <li><a href="#retention"><span class="n">05</span>Retention &amp; deletion</a></li>
+          <li><a href="#children"><span class="n">06</span>Children's privacy</a></li>
+          <li><a href="#choices"><span class="n">07</span>Your choices</a></li>
+          <li><a href="#changes"><span class="n">08</span>Changes to this policy</a></li>
+          <li><a href="#contact"><span class="n">09</span>Contact</a></li>
+        </ol>
+      </details>
+    </nav>
+
+    <article>
+
+      <div class="glance">
+        <h2>At a glance</h2>
+        <ul>
+          <li><b>No account, no sign-up.</b> Nothing to create, nothing to log into.</li>
+          <li><b>Everything stays on your phone</b> — teams, rosters, match history, recorded video, and puck-tracking data.</li>
+          <li><b>Camera frames are processed on-device</b> to track the puck and rods — never uploaded.</li>
+          <li><b>AI commentary is optional and off by default.</b> When you turn it on with your own API key, only a short match summary goes directly from your device to the provider you chose.</li>
+          <li><b>No ads, no analytics, no data brokers.</b> We don't sell anything, because we don't have anything to sell.</li>
+        </ul>
+      </div>
+
+      <section id="not-collected">
+        <h2 class="sec-title"><span class="idx">01</span>What we don't collect</h2>
+        <p>IceCaster has no back end. There is no server run by IceCaster's developer that your phone talks to, and no account system — so there's nothing tied to your name, email, or device that we hold anywhere.</p>
+        <p>Specifically, the app does not use your location, does not read your contacts or photo library, does not include advertising or analytics SDKs, and does not have an advertising identifier. Camera access is requested only when you start a match — never in the background, and never for anything other than tracking the puck and players on your table.</p>
+      </section>
+
+      <section id="on-device">
+        <h2 class="sec-title"><span class="idx">02</span>Stored on your device</h2>
+        <p>The following is saved locally on your phone, using Apple's standard on-device storage (SwiftData, the Keychain, and your device's file system). None of it is transmitted anywhere unless you explicitly enable the AI commentary feature described in <a href="#ai-commentary">§04</a>.</p>
+        <table class="data-table">
+          <tr><th>Data</th><th>Where</th><th>Why</th></tr>
+          <tr>
+            <td>Team &amp; player names</td>
+            <td>On-device database</td>
+            <td>The rosters and lineups you create</td>
+          </tr>
+          <tr>
+            <td>Match &amp; tournament history</td>
+            <td>On-device database</td>
+            <td>Scores, dates, and goal events for matches you've played</td>
+          </tr>
+          <tr>
+            <td>App settings</td>
+            <td>On-device preferences</td>
+            <td>Session mode, camera choice, AI provider, and similar preferences</td>
+          </tr>
+          <tr>
+            <td>AI provider API key</td>
+            <td>Device Keychain</td>
+            <td>Only if you add one — used solely to authenticate your own requests</td>
+          </tr>
+          <tr>
+            <td>Match video</td>
+            <td>On-device storage</td>
+            <td>Only if "Record match video" is turned on in Settings</td>
+          </tr>
+          <tr>
+            <td>Puck &amp; player position log</td>
+            <td>On-device storage</td>
+            <td>Recorded during every tracked match to power the schematic Replay view in History — kept locally whether or not video recording is on</td>
+          </tr>
+        </table>
+      </section>
+
+      <section id="camera">
+        <h2 class="sec-title"><span class="idx">03</span>Camera &amp; tracking</h2>
+        <p>When you start a match, IceCaster uses your phone's camera to watch the table from above. Each frame is analyzed on-device with Apple's Vision and Core ML frameworks to follow the puck and infer which rods the players are on — the same processing that would happen whether or not you're connected to the internet.</p>
+        <p>Frames themselves are never saved or uploaded. If you turn on <strong>Record match video</strong> in Settings, the video is written to your device's own storage, and stays there until you delete the match or uninstall the app.</p>
+      </section>
+
+      <section id="ai-commentary">
+        <h2 class="sec-title"><span class="idx">04</span>AI commentary</h2>
+        <p>Without any setup, goals are called out using pre-written phrases generated and spoken entirely on your device. Nothing leaves your phone for this.</p>
+        <p>If you add your own API key for Anthropic (Claude) or OpenAI in Settings, IceCaster instead sends a short match summary directly from your device to that provider, over an encrypted connection, each time it needs a line of commentary:</p>
+        <ul class="plain">
+          <li>The two team names you've entered</li>
+          <li>The current score and elapsed time</li>
+          <li>A short list of the most recent plays (e.g. "goal, home team")</li>
+        </ul>
+        <div class="callout">
+          <p>This request goes straight from your device to the provider you chose, using the key you entered — IceCaster's developer never sees it, and it is not stored by the app beyond the moment it's spoken aloud. That provider's handling of the request is governed by its own privacy policy: <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic's privacy policy</a> or <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">OpenAI's privacy policy</a>, depending on which you selected.</p>
+        </div>
+        <p>Your API key itself is stored in your device's Keychain and is never transmitted to IceCaster's developer or anyone other than the provider it belongs to.</p>
+      </section>
+
+      <section id="retention">
+        <h2 class="sec-title"><span class="idx">05</span>Retention &amp; deletion</h2>
+        <p>Because everything is stored on your device, you're always in direct control of it. Deleting a match from History removes its scores, video, and position log from your phone immediately. Uninstalling IceCaster removes all app data along with it, per standard iOS behavior — there is no copy anywhere else to ask us to delete.</p>
+      </section>
+
+      <section id="children">
+        <h2 class="sec-title"><span class="idx">06</span>Children's privacy</h2>
+        <p>IceCaster is not directed at children and does not knowingly collect personal information from anyone, regardless of age — the app doesn't collect personal information at all, beyond the names you choose to type in for teams and players, which stay on the device.</p>
+      </section>
+
+      <section id="choices">
+        <h2 class="sec-title"><span class="idx">07</span>Your choices</h2>
+        <ul class="plain">
+          <li><strong>Camera access</strong> is requested only when you start a match, and is required for puck tracking to work — you can decline it and use manual scoring instead.</li>
+          <li><strong>Match video recording</strong> is off by default; turn it on or off any time in Settings.</li>
+          <li><strong>AI commentary</strong> is off by default and only activates once you add a provider API key; remove the key in Settings to turn it off again.</li>
+        </ul>
+      </section>
+
+      <section id="changes">
+        <h2 class="sec-title"><span class="idx">08</span>Changes to this policy</h2>
+        <p>If IceCaster's data practices change, this page will be updated and the date at the top will reflect the latest revision. Since the app has no account system, we can't email you about changes — check back here if you'd like to review the current version.</p>
+      </section>
+
+      <section id="contact">
+        <h2 class="sec-title"><span class="idx">09</span>Contact</h2>
+        <p>Questions about this policy, or about your data, can be sent to <a href="mailto:icecaster.app@gmail.com">icecaster.app@gmail.com</a>, or filed as an issue on this repository's <a href="https://github.com/jupe/IceCaster-support/issues">issue tracker</a>.</p>
+      </section>
+
+    </article>
+  </div>
+
+  <footer>
+    <span class="wordmark">IceCaster</span>
+    <span>AR Table Hockey AI Commentator</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
