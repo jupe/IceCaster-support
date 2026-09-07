@@ -1,5 +1,7 @@
 # IceCaster Support
 
+<img src="docs/images/setup-hero.jpg" alt="An iPhone mounted on a wooden overhead rig above a table hockey table, tracking the puck" width="420">
+
 Support hub for **IceCaster**, an iOS app that mounts your phone above a table
 hockey table, tracks the puck and players in real time with on-device
 computer vision, and calls out live commentary as you play.
