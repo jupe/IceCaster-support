@@ -341,7 +341,8 @@
   }
 </style>
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+</head>
+<body>
 
 <div class="page">
 
@@ -350,11 +351,11 @@
       <div class="brand-mark" aria-hidden="true"></div>
       <span class="brand-name">IceCaster</span>
     </div>
-    <span class="meta-pill">Last updated · September 2026</span>
+    <span class="meta-pill">Last updated · December 2026</span>
   </div>
 
   <h1 class="doc-title">Privacy Policy</h1>
-  <p class="doc-sub">IceCaster tracks table hockey games with your phone's camera and calls the plays out loud. This page explains, plainly, what that involves for your data.</p>
+  <p class="doc-sub">IceCaster tracks table hockey games with your phone's camera and calls the plays out loud. This page explains, plainly, what that involves for your data. It covers the iOS and the Android app.</p>
 
   <div class="layout">
     <nav class="toc" data-collapsible>
@@ -380,9 +381,9 @@
         <h2>At a glance</h2>
         <ul>
           <li><b>No account, no sign-up.</b> Nothing to create, nothing to log into.</li>
-          <li><b>Everything stays on your phone</b> — teams, rosters, match history, recorded video, and puck-tracking data.</li>
+          <li><b>Your data is kept on your phone</b> — teams, rosters, match history, recorded video, and puck-tracking data. We never receive any of it.</li>
           <li><b>Camera frames are processed on-device</b> to track the puck and rods — never uploaded.</li>
-          <li><b>AI commentary is optional and off by default.</b> When you turn it on with your own API key, only a short match summary goes directly from your device to the provider you chose.</li>
+          <li><b>AI commentary is optional and off by default.</b> When you turn it on with your own API key, only a short match summary, with the team and player names, goes directly from your device to the provider you chose.</li>
           <li><b>No ads, no analytics, no data brokers.</b> We don't sell anything, because we don't have anything to sell.</li>
         </ul>
       </div>
@@ -395,7 +396,7 @@
 
       <section id="on-device">
         <h2 class="sec-title"><span class="idx">02</span>Stored on your device</h2>
-        <p>The following is saved locally on your phone, using Apple's standard on-device storage (SwiftData, the Keychain, and your device's file system). None of it is transmitted anywhere unless you explicitly enable the AI commentary feature described in <a href="#ai-commentary">§04</a>.</p>
+        <p>The following is saved locally on your phone, in the app's own storage. The app sends none of it anywhere unless you enable the AI commentary described in <a href="#ai-commentary">§04</a>.</p>
         <table class="data-table">
           <tr><th>Data</th><th>Where</th><th>Why</th></tr>
           <tr>
@@ -415,7 +416,7 @@
           </tr>
           <tr>
             <td>AI provider API key</td>
-            <td>Device Keychain</td>
+            <td>The Keychain on iOS; on Android encrypted with a key held in the Android Keystore</td>
             <td>Only if you add one — used solely to authenticate your own requests</td>
           </tr>
           <tr>
@@ -429,37 +430,41 @@
             <td>Recorded during every tracked match to power the schematic Replay view in History — kept locally whether or not video recording is on</td>
           </tr>
         </table>
+        <p>If you have turned on your phone's own backup (iCloud Backup on iOS, Google backup on Android), it may include the app's data. That copy is in your own Apple or Google account, under their terms; IceCaster's developer has no access to it.</p>
       </section>
 
       <section id="camera">
         <h2 class="sec-title"><span class="idx">03</span>Camera &amp; tracking</h2>
-        <p>When you start a match, IceCaster uses your phone's camera to watch the table from above. Each frame is analyzed on-device with Apple's Vision and Core ML frameworks to follow the puck and infer which rods the players are on — the same processing that would happen whether or not you're connected to the internet.</p>
-        <p>Frames themselves are never saved or uploaded. If you turn on <strong>Record match video</strong> in Settings, the video is written to your device's own storage, and stays there until you delete the match or uninstall the app.</p>
+        <p>When you start a match, IceCaster uses your phone's camera to watch the table from above. Each frame is analyzed on-device (with Vision and Core ML on iOS, and LiteRT on Android) to follow the puck and infer which rods the players are on — the same processing that would happen whether or not you're connected to the internet.</p>
+        <p>Frames are never uploaded, and they are not saved unless you turn on video. If you turn on <strong>Record match video</strong> in Settings, the video, without sound, is written to your device's own storage, and stays there until you delete the match or uninstall the app.</p>
       </section>
 
       <section id="ai-commentary">
         <h2 class="sec-title"><span class="idx">04</span>AI commentary</h2>
-        <p>Without any setup, goals are called out using pre-written phrases generated and spoken entirely on your device. Nothing leaves your phone for this.</p>
+        <p>Without any setup, goals are called out using pre-written phrases, and the app sends nothing to an AI provider.</p>
         <p>If you add your own API key for Anthropic (Claude) or OpenAI in Settings, IceCaster instead sends a short match summary directly from your device to that provider, over an encrypted connection, each time it needs a line of commentary:</p>
         <ul class="plain">
           <li>The two team names you've entered</li>
-          <li>The current score and elapsed time</li>
-          <li>A short list of the most recent plays (e.g. "goal, home team")</li>
+          <li>The names and positions of the players in the two lineups, if you've added them, and the teams' win, loss and goal record</li>
+          <li>The current score, the elapsed time, and the match's time or goal limit</li>
+          <li>A short list of the most recent plays (e.g. "goal, home team"), and for a goal, when known, who scored or passed and the speed of the shot</li>
         </ul>
+        <p>No pictures, video or position data are sent. If you'd rather not send a real name, use a nickname in the app. The app also uses your key to ask the provider which models are available; that request contains no match data.</p>
         <div class="callout">
           <p>This request goes straight from your device to the provider you chose, using the key you entered — IceCaster's developer never sees it, and it is not stored by the app beyond the moment it's spoken aloud. That provider's handling of the request is governed by its own privacy policy: <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic's privacy policy</a> or <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">OpenAI's privacy policy</a>, depending on which you selected.</p>
         </div>
-        <p>Your API key itself is stored in your device's Keychain and is never transmitted to IceCaster's developer or anyone other than the provider it belongs to.</p>
+        <p>Your API key itself is stored on your device as described in <a href="#on-device">§02</a> and is never transmitted to IceCaster's developer or anyone other than the provider it belongs to.</p>
+        <p>The commentary is spoken by your phone's own text-to-speech. On Android that is the speech engine chosen in the phone's settings; if the engine uses an online voice, it sends the spoken line to its own provider under that provider's terms.</p>
       </section>
 
       <section id="retention">
         <h2 class="sec-title"><span class="idx">05</span>Retention &amp; deletion</h2>
-        <p>Because everything is stored on your device, you're always in direct control of it. Deleting a match from History removes its scores, video, and position log from your phone immediately. Uninstalling IceCaster removes all app data along with it, per standard iOS behavior — there is no copy anywhere else to ask us to delete.</p>
+        <p>Because everything is stored on your device, you're always in direct control of it. Deleting a match from History removes its scores, video, and position log from your phone immediately. Uninstalling IceCaster removes its teams, matches, videos and settings from the phone. On iOS a saved API key can stay in the Keychain after that, so remove the key in Settings first. On Android you can also clear everything in Settings ▸ Apps ▸ IceCaster ▸ Storage. We hold no copy that you would need to ask us to delete; copies in your phone's own backup are managed in your Apple or Google account, and what an AI provider has received is covered by its policy.</p>
       </section>
 
       <section id="children">
         <h2 class="sec-title"><span class="idx">06</span>Children's privacy</h2>
-        <p>IceCaster is not directed at children and does not knowingly collect personal information from anyone, regardless of age — the app doesn't collect personal information at all, beyond the names you choose to type in for teams and players, which stay on the device.</p>
+        <p>IceCaster is not directed at children and its developer collects no personal information from anyone, regardless of age. The names you type in for teams and players stay on the device, unless you turn on AI commentary (<a href="#ai-commentary">§04</a>).</p>
       </section>
 
       <section id="choices">
@@ -467,7 +472,7 @@
         <ul class="plain">
           <li><strong>Camera access</strong> is requested only when you start a match, and is required for puck tracking to work — you can decline it and use manual scoring instead.</li>
           <li><strong>Match video recording</strong> is off by default; turn it on or off any time in Settings.</li>
-          <li><strong>AI commentary</strong> is off by default and only activates once you add a provider API key; remove the key in Settings to turn it off again.</li>
+          <li><strong>AI commentary</strong> is off by default and only activates once you add a provider API key; turn it off or remove the key in Settings at any time.</li>
         </ul>
       </section>
 
@@ -478,7 +483,7 @@
 
       <section id="contact">
         <h2 class="sec-title"><span class="idx">09</span>Contact</h2>
-        <p>Questions about this policy, or about your data, can be sent to <a href="mailto:icecaster.app@gmail.com">icecaster.app@gmail.com</a>, or filed as an issue on this repository's <a href="https://github.com/jupe/IceCaster-support/issues">issue tracker</a>.</p>
+        <p>Questions about this policy, or about your data, can be sent to <a href="mailto:icecaster.app@gmail.com">icecaster.app@gmail.com</a>, or filed as an issue on our public <a href="https://github.com/jupe/IceCaster-support/issues">issue tracker</a>.</p>
       </section>
 
     </article>
