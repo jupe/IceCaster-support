@@ -16,8 +16,8 @@ labels: bug
 2.
 3.
 
-**Device & iOS version**
-e.g. iPhone 15 Pro, iOS 18.1
+**Device & iOS or Android version**
+e.g. iPhone 15 Pro, iOS 18.1, or Pixel 9, Android 16
 
 **App version**
 Found in Settings → About
