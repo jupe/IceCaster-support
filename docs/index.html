@@ -384,7 +384,7 @@
           <li><b>No account, no sign-up.</b> Nothing to create, nothing to log into.</li>
           <li><b>Your data is kept on your phone</b> — teams, rosters, match history, recorded video, and puck-tracking data. We never receive any of it.</li>
           <li><b>Camera frames are processed on-device</b> to track the puck and rods — never uploaded.</li>
-          <li><b>AI commentary is optional and off until you set it up.</b> It needs your own API key and your permission. Then only a short match summary, with the team and player names, goes directly from your device to the provider you chose.</li>
+          <li><b>AI commentary is optional and off until you set it up.</b> It needs your own API key or an AI server of your own, and your permission. Then only a short match summary, with the team and player names, goes directly from your device to the provider or server you chose.</li>
           <li><b>The referee view is optional and off by default.</b> When you turn it on, a phone you let in follows the match over your local network, not over the internet.</li>
           <li><b>No ads, no analytics, no data brokers.</b> We don't sell anything, because we don't have anything to sell.</li>
         </ul>
@@ -409,15 +409,15 @@
           <tr>
             <td>Match &amp; tournament history</td>
             <td>On-device database</td>
-            <td>Scores, dates, and goal events for matches you've played</td>
+            <td>Scores, dates, goals, shots and player statistics for matches you've played, and the lines of commentary</td>
           </tr>
           <tr>
             <td>App settings</td>
             <td>On-device preferences</td>
-            <td>Session mode, camera choice, AI provider, and similar preferences</td>
+            <td>Session mode, camera choice, AI provider, the address of your own AI server if you use one, and similar preferences</td>
           </tr>
           <tr>
-            <td>AI provider API key</td>
+            <td>API key of an AI provider or of your own AI server</td>
             <td>The Keychain on iOS; on Android encrypted with a key held in the Android Keystore</td>
             <td>Only if you add one — used solely to authenticate your own requests</td>
           </tr>
@@ -443,21 +443,28 @@
 
       <section id="ai-commentary">
         <h2 class="sec-title"><span class="idx">04</span>AI commentary</h2>
-        <p>Without any setup, goals are called out using pre-written phrases, and the app sends nothing to an AI provider.</p>
-        <p>If you add your own API key for Anthropic (Claude) or OpenAI in Settings, the app first asks for your permission to send match details to that provider, and asks separately for each provider. If you choose "Not now", nothing is sent and the pre-written phrases stay in use. If you allow it, IceCaster sends a short match summary directly from your device to that provider, over an encrypted connection, each time it needs a line of commentary:</p>
+        <p>Without any setup, goals are called out using pre-written phrases, and the app sends nothing to an AI provider or server.</p>
+        <p>If you add your own API key for Anthropic (Claude) or OpenAI in Settings, or the address of an AI server of your own, the app first asks for your permission to send match details there, and asks separately for each provider and server. If you choose "Not now", no match details are sent and the pre-written phrases stay in use. If you allow it, IceCaster sends a short match summary directly from your device to that provider or server each time it needs a line of commentary. To Anthropic and OpenAI the connection is always encrypted; for your own server, see below.</p>
+        <p>The summary contains:</p>
         <ul class="plain">
           <li>The two team names you've entered</li>
-          <li>The names and positions of the players in the two lineups, if you've added them, and the teams' win, loss and goal record</li>
+          <li>The names and positions of the players in the two lineups, if you've added them, and the teams' record of wins, losses, draws and goals</li>
           <li>The current score, the elapsed time, and the match's time or goal limit</li>
           <li>A short list of the most recent plays (e.g. "goal, home team"), and for a goal, when known, who scored or passed and the speed of the shot</li>
         </ul>
-        <p>No pictures, video or position data are sent. If you'd rather not send a real name, use a nickname in the app. The app also uses your key to ask the provider which models are available; that request contains no match data.</p>
+        <p>No pictures, video or position data are sent. If you'd rather not send a real name, use a nickname in the app. The app also asks the provider or server which models are available, with your key if you have added one; that request contains no match data.</p>
         <div class="callout">
           <p>This request goes straight from your device to the provider you chose, using the key you entered — IceCaster's developer never sees it. The line that comes back is spoken aloud and saved with the match in History on your device. That provider's handling of the request is governed by its own privacy policy: <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic's privacy policy</a> or <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">OpenAI's privacy policy</a>, depending on which you selected.</p>
         </div>
-        <p>Your API key itself is stored on your device as described in <a href="#on-device">§02</a> and is never transmitted to IceCaster's developer or anyone other than the provider it belongs to.</p>
+        <p id="own-server"><strong>Your own AI server.</strong> You can use a server that you or someone you know runs, such as Ollama or Open WebUI, by typing its address in Settings. The same match summary then goes to that address, and to nobody else from the app. Three things to know:</p>
+        <ul class="plain">
+          <li>If the address starts with <code>http://</code>, the connection is not encrypted, and someone else on the same network might be able to read the match summary and the server's key. The app allows this only for addresses inside a private network; to any other address it uses an encrypted connection.</li>
+          <li>A server can pass requests on to a cloud service. The app marks such models "cloud" when the server tells it so. The match summary then leaves your server, under that service's terms.</li>
+          <li>What the server stores is decided by whoever runs it. If you change the address, the app asks for your permission again.</li>
+        </ul>
+        <p>Your API key itself is stored on your device as described in <a href="#on-device">§02</a> and is never transmitted to IceCaster's developer or anyone other than the provider or server it belongs to.</p>
         <p>The commentary is spoken by your phone's own text-to-speech. On Android that is the speech engine chosen in the phone's settings; if the engine uses an online voice, it sends the spoken line to its own provider under that provider's terms.</p>
-        <p><strong>Reporting a line.</strong> You can report a line of commentary that is offensive or wrong. The app opens an email to us in your own email app, with the line, the AI provider and model when known, and the app's version filled in. You can read and change it first, and nothing is sent unless you send it. We then have your message and your email address, and use them only to look into the report and to answer you.</p>
+        <p><strong>Reporting a line.</strong> You can report a line of commentary that is offensive or wrong. The app opens an email to us in your own email app, with the line, the AI provider (or "own server") and model when known, and the app's version filled in. You can read and change it first, and nothing is sent unless you send it. We then have your message and your email address, and use them only to look into the report and to answer you.</p>
       </section>
 
       <section id="referee-view">
@@ -468,12 +475,12 @@
           <li>The match clock and the goal limit</li>
           <li>The goals: when each was scored, and when known, the speed of the shot and the names of the scorer and the passer</li>
         </ul>
-        <p>No pictures or video are sent. This goes directly from phone to phone over your local network, not over the internet, and not to IceCaster's developer. The connection is not encrypted, so on a network you share with people you don't know, someone else might be able to read it. Anyone who has the QR code or its link can open the view while it is on.</p>
+        <p>From the page the referee can also add and take back goals and stop and continue play. No pictures or video are sent. This goes directly from phone to phone over your local network, not over the internet, and not to IceCaster's developer. The connection is not encrypted, so on a network you share with people you don't know, someone else might be able to read it. Anyone who has the QR code or its link can open the view while it is on.</p>
       </section>
 
       <section id="retention">
         <h2 class="sec-title"><span class="idx">06</span>Retention &amp; deletion</h2>
-        <p>Because everything is stored on your device, you're always in direct control of it. Deleting a match from History removes its scores, video, and position log from your phone immediately. Uninstalling IceCaster removes its teams, matches, videos and settings from the phone. On iOS a saved API key can stay in the Keychain after that, so remove the key in Settings first. On Android you can also clear everything in Settings ▸ Apps ▸ IceCaster ▸ Storage. We hold no copy that you would need to ask us to delete; copies in your phone's own backup are managed in your Apple or Google account, and what an AI provider has received is covered by its policy.</p>
+        <p>Because everything is stored on your device, you're always in direct control of it. Deleting a match from History removes its scores, video, and position log from your phone immediately. Uninstalling IceCaster removes its teams, matches, videos and settings from the phone. On iOS a saved API key can stay in the Keychain after that, so remove the key in Settings first. On Android you can also clear everything in Settings ▸ Apps ▸ IceCaster ▸ Storage. We hold no copy that you would need to ask us to delete; copies in your phone's own backup are managed in your Apple or Google account, what an AI provider has received is covered by its policy, and what your own AI server has stored is managed on that server.</p>
       </section>
 
       <section id="children">
@@ -486,7 +493,7 @@
         <ul class="plain">
           <li><strong>Camera access</strong> is requested only when you start a match, and is required for puck tracking to work — you can decline it and use manual scoring instead.</li>
           <li><strong>Match video recording</strong> is off by default; turn it on or off any time in Settings.</li>
-          <li><strong>AI commentary</strong> only activates once you add a provider API key and allow match details to be sent; turn it off or remove the key in Settings at any time. Removing the key also withdraws your permission.</li>
+          <li><strong>AI commentary</strong> only activates once you add a provider API key, or the address of your own AI server, and allow match details to be sent; turn it off at any time in Settings. Removing a provider's key, or your server's address, also withdraws your permission.</li>
           <li><strong>The referee view</strong> is off by default; turn it on or off any time.</li>
         </ul>
       </section>
