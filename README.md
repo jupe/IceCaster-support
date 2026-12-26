@@ -1,6 +1,6 @@
 # IceCaster Support
 
-<img src="docs/images/setup-hero.jpg" alt="An iPhone mounted on a wooden overhead rig above a table hockey table, tracking the puck" width="420">
+<img src="3d-print/images/photo-gantry.jpg" alt="A phone in a 3D-printed stand above a table hockey table, tracking the puck" width="480">
 
 Support hub for **IceCaster**, an app for iOS and Android that uses a phone mounted above a table
 hockey table to track the puck and players in real time with on-device
@@ -15,6 +15,14 @@ computer vision, and to call out live commentary as you play.
   AI-generated commentary (Claude or OpenAI) if you add your own API key.
 - **Match & tournament history** — scores, goal timeline, and optional video
   or schematic position replay for every match, stored on your device.
+
+## A stand for your phone
+
+The phone has to stay still above the middle of the rink. **[Print a stand](3d-print/README.md)**: a
+gantry that clamps onto the table's side rails and holds the phone 70 cm above the ice, with
+broom handles as legs. The STL files, ready-made plates and assembly instructions are included, free for
+non-commercial use ([CC BY-NC 4.0](3d-print/LICENSE)). No printer? You can also
+[build one from wood](3d-print/README.md#no-3d-printer).
 
 ## Privacy Policy
 
